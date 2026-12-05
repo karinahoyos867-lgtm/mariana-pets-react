@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_URL = 'http://localhost:8081/api/auth'
+const API_URL = 'https://servicio-auth-production-c8139048.up.railway.app/api/auth'
 
 export const api = axios.create()
 
