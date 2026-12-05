@@ -44,6 +44,7 @@ function umbralAviso(producto) {
 
 function Productos() {
   const [productos, setProductos] = useState([])
+  const [productoSeleccionadoId, setProductoSeleccionadoId] = useState(null)
   const [formulario, setFormulario] = useState(formularioVacio)
   const [idEdicion, setIdEdicion] = useState(null)
   const [cargando, setCargando] = useState(true)
@@ -53,7 +54,9 @@ function Productos() {
   const productosBajoStock = productos.filter(
     (producto) => Number(producto.cantidad) <= umbralAviso(producto),
   )
-
+const productoSeleccionado = productos.find(
+  (producto) => Number(producto.id) === Number(productoSeleccionadoId),
+)
   useEffect(() => {
     async function cargarProductos() {
       try {
@@ -355,7 +358,20 @@ function Productos() {
                   return (
                     <tr key={producto.id} className={stockBajo ? 'producto-stock-bajo' : undefined}>
                       <td data-label="Código">{producto.codigo}</td>
-                      <td data-label="Producto">{producto.nombre}</td>
+                    <td data-label="Producto">
+  <button
+    className="nombre-mascota-enlace"
+    type="button"
+    aria-expanded={productoSeleccionadoId === producto.id}
+    onClick={() =>
+      setProductoSeleccionadoId(
+        productoSeleccionadoId === producto.id ? null : producto.id,
+      )
+    }
+  >
+    {producto.nombre}
+  </button>
+</td>
                       <td data-label="Categoría">{producto.categoria}</td>
                       <td data-label="Proveedor">{producto.proveedor}</td>
                       <td data-label="Existencias">
@@ -397,8 +413,70 @@ function Productos() {
                   )
                 })}
               </tbody>
-            </table>
+                      </table>
           </div>
+        )}
+
+        {productoSeleccionado && (
+          <section className="ficha-mascota">
+            <h2>Ficha del producto</h2>
+
+            <dl className="ficha-campos">
+              <div>
+                <dt>Nombre</dt>
+                <dd>{productoSeleccionado.nombre}</dd>
+              </div>
+              <div>
+                <dt>Código</dt>
+                <dd>{productoSeleccionado.codigo}</dd>
+              </div>
+              <div>
+                <dt>Categoría</dt>
+                <dd>{productoSeleccionado.categoria}</dd>
+              </div>
+              <div>
+                <dt>Proveedor</dt>
+                <dd>{productoSeleccionado.proveedor}</dd>
+              </div>
+              <div>
+                <dt>Descripción</dt>
+                <dd>{productoSeleccionado.descripcion || 'Sin descripción'}</dd>
+              </div>
+              <div>
+                <dt>Existencias</dt>
+                <dd>{productoSeleccionado.cantidad}</dd>
+              </div>
+              <div>
+                <dt>Stock mínimo</dt>
+                <dd>{productoSeleccionado.stock_minimo}</dd>
+              </div>
+              <div>
+                <dt>Precio</dt>
+                <dd>
+                  {Number(productoSeleccionado.precio).toLocaleString('es-CO', {
+                    style: 'currency',
+                    currency: 'COP',
+                  })}
+                </dd>
+              </div>
+              <div>
+                <dt>Fecha de ingreso</dt>
+                <dd>{productoSeleccionado.fecha_ingreso}</dd>
+              </div>
+              <div>
+                <dt>Fecha de vencimiento</dt>
+                <dd>{productoSeleccionado.fecha_vencimiento || 'No aplica'}</dd>
+              </div>
+            </dl>
+
+            <button
+              className="boton boton-secundario"
+              type="button"
+              onClick={() => setProductoSeleccionadoId(null)}
+            >
+              Cerrar ficha
+            </button>
+          </section>
         )}
       </section>
 
