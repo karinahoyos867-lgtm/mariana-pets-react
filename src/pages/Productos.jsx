@@ -22,7 +22,7 @@ function formularioVacio() {
     categoria: '',
     proveedor: '',
     cantidad: '0',
-    stock_minimo: '0',
+    stock_minimo: '3',
     precio: '',
     fecha_ingreso: fechaLocal(),
     fecha_vencimiento: '',
@@ -38,6 +38,10 @@ function mensajeDeError(error) {
   )
 }
 
+function umbralAviso(producto) {
+  return Math.max(3, Number(producto.stock_minimo) || 0)
+}
+
 function Productos() {
   const [productos, setProductos] = useState([])
   const [formulario, setFormulario] = useState(formularioVacio)
@@ -46,6 +50,9 @@ function Productos() {
   const [guardando, setGuardando] = useState(false)
   const [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
+  const productosBajoStock = productos.filter(
+    (producto) => Number(producto.cantidad) <= umbralAviso(producto),
+  )
 
   useEffect(() => {
     async function cargarProductos() {
@@ -163,15 +170,27 @@ function Productos() {
         {mensaje && <p className="mensaje" role="status">{mensaje}</p>}
 
         <form className="formulario" onSubmit={manejarEnvio}>
-          <label htmlFor="producto-codigo">Código *</label>
+          <label htmlFor="producto-codigo">Código de barras *</label>
           <input
             id="producto-codigo"
             name="codigo"
             value={formulario.codigo}
             onChange={manejarCambio}
+            onKeyDown={(evento) => {
+              if (evento.key === 'Enter') {
+                evento.preventDefault()
+                document.getElementById('producto-nombre')?.focus()
+              }
+            }}
             maxLength="50"
+            autoComplete="off"
+            aria-describedby="ayuda-codigo-barras"
             required
           />
+
+          <p id="ayuda-codigo-barras" className="ayuda-codigo-barras">
+            Haz clic en este campo y escanea con la pistola. Después completa los datos del producto.
+          </p>
 
           <label htmlFor="producto-nombre">Nombre *</label>
           <input
@@ -224,7 +243,7 @@ function Productos() {
             required
           />
 
-          <label htmlFor="producto-stock-minimo">Avisar cuando queden *</label>
+          <label htmlFor="producto-stock-minimo">Avisar cuando queden (mínimo 3 recomendado) *</label>
           <input
             id="producto-stock-minimo"
             name="stock_minimo"
@@ -290,13 +309,33 @@ function Productos() {
       <section className="tarjeta">
         <h2>Productos registrados</h2>
 
+        {!cargando && !error && productosBajoStock.length > 0 && (
+          <aside className="alerta-stock" role="alert">
+            <div>
+              <strong>
+                Atención: {productosBajoStock.length} producto
+                {productosBajoStock.length === 1 ? '' : 's'} por reponer
+              </strong>
+              <p>Se resaltan los productos con 3 unidades o menos, o al llegar al mínimo configurado.</p>
+            </div>
+            <ul>
+              {productosBajoStock.map((producto) => (
+                <li key={producto.id}>
+                  {producto.nombre}: {producto.cantidad} disponible
+                  {producto.cantidad === 1 ? '' : 's'}; aviso en {umbralAviso(producto)}
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+
         {cargando ? (
           <p>Cargando inventario...</p>
         ) : productos.length === 0 ? (
           <p>Aún no hay productos registrados.</p>
         ) : (
           <div className="tabla-contenedor">
-            <table>
+            <table className="tabla-productos">
               <thead>
                 <tr>
                   <th>Código</th>
@@ -312,41 +351,47 @@ function Productos() {
               <tbody>
                 {productos.map((producto) => {
                   const stockBajo =
-                    producto.cantidad <= producto.stock_minimo
+                    Number(producto.cantidad) <= umbralAviso(producto)
                   return (
-                    <tr key={producto.id}>
-                      <td>{producto.codigo}</td>
-                      <td>{producto.nombre}</td>
-                      <td>{producto.categoria}</td>
-                      <td>{producto.proveedor}</td>
-                      <td>
+                    <tr key={producto.id} className={stockBajo ? 'producto-stock-bajo' : undefined}>
+                      <td data-label="Código">{producto.codigo}</td>
+                      <td data-label="Producto">{producto.nombre}</td>
+                      <td data-label="Categoría">{producto.categoria}</td>
+                      <td data-label="Proveedor">{producto.proveedor}</td>
+                      <td data-label="Existencias">
                         {producto.cantidad}
                         {stockBajo && (
-                          <strong> · Reponer</strong>
+                          <strong className="estado-stock bajo-stock">
+                            Reponer
+                          </strong>
                         )}
                       </td>
-                      <td>
+                      <td data-label="Precio">
                         {Number(producto.precio).toLocaleString('es-CO', {
                           style: 'currency',
                           currency: 'COP',
                         })}
                       </td>
-                      <td>{producto.fecha_vencimiento || 'No aplica'}</td>
-                      <td>
-                        <button
-                          className="boton boton-secundario"
-                          type="button"
-                          onClick={() => iniciarEdicion(producto)}
-                        >
-                          Editar
-                        </button>
-                        <button
-                          className="boton"
-                          type="button"
-                          onClick={() => manejarEliminacion(producto)}
-                        >
-                          Eliminar
-                        </button>
+                      <td data-label="Vencimiento">
+                        {producto.fecha_vencimiento || 'No aplica'}
+                      </td>
+                      <td data-label="Acciones">
+                        <div className="acciones-tabla">
+                          <button
+                            className="boton boton-secundario"
+                            type="button"
+                            onClick={() => iniciarEdicion(producto)}
+                          >
+                            Editar
+                          </button>
+                          <button
+                            className="boton"
+                            type="button"
+                            onClick={() => manejarEliminacion(producto)}
+                          >
+                            Eliminar
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   )
@@ -358,7 +403,7 @@ function Productos() {
       </section>
 
       <nav className="acciones" aria-label="Navegación">
-        <Link to="/" className="boton boton-secundario">
+        <Link to="/inicio" className="boton boton-secundario">
           Volver al inicio
         </Link>
       </nav>

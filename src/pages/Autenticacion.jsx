@@ -1,129 +1,131 @@
+
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import {
-  iniciarSesion,
-  registrarUsuario,
-} from '../services/authService'
+import { Link, useNavigate } from 'react-router-dom'
+import { iniciarSesion } from '../services/authService'
 import '../App.css'
 
 function Autenticacion() {
-  const [modo, setModo] = useState('login')
+  const navigate = useNavigate()
+
   const [formulario, setFormulario] = useState({
-    nombre: '',
     correo: '',
     contrasena: '',
   })
-  const [mensaje, setMensaje] = useState('')
+
   const [error, setError] = useState('')
-
-  const esRegistro = modo === 'registro'
-
-  function cambiarModo(nuevoModo) {
-    setModo(nuevoModo)
-    setMensaje('')
-    setError('')
-  }
+  const [cargando, setCargando] = useState(false)
 
   function actualizarCampo(evento) {
     const { name, value } = evento.target
-    setFormulario({ ...formulario, [name]: value })
+
+    setFormulario({
+      ...formulario,
+      [name]: value,
+    })
   }
 
   async function enviarFormulario(evento) {
     evento.preventDefault()
-    setMensaje('')
     setError('')
+    setCargando(true)
 
     try {
-      const respuesta = esRegistro
-        ? await registrarUsuario(formulario)
-        : await iniciarSesion({
-            correo: formulario.correo,
-            contrasena: formulario.contrasena,
-          })
+      const respuesta = await iniciarSesion(formulario)
+      const usuario = respuesta.datos
 
-      setMensaje(respuesta.mensaje)
+      if (usuario.rol !== 'ADMINISTRADORA') {
+        setError('Esta cuenta no tiene permisos de administración.')
+        return
+      }
+
+      localStorage.setItem('token', usuario.token)
+      localStorage.setItem('usuario', JSON.stringify(usuario))
+
+      navigate('/inicio', { replace: true })
+
     } catch (errorSolicitud) {
       setError(
         errorSolicitud.response?.data?.mensaje ||
-          'No fue posible conectar con el servicio de autenticación.',
+        'No fue posible iniciar sesión. Verifica tus datos e inténtalo nuevamente.',
       )
+    } finally {
+      setCargando(false)
     }
   }
 
   return (
-    <main className="contenedor">
-      <header className="encabezado">
-        <h1>Mariana Pets</h1>
-        <p>Acceso de usuarios</p>
-      </header>
+    <main className="login-mp login-pantalla-principal">
+      <div className="login-composicion">
+        <section className="login-visual" aria-label="Mariana Pets, cuidado con cariño">
+          <div className="login-visual-identidad">
+            <span className="login-marca-huella" aria-hidden="true">🐾</span>
+            <span>MARIANA PETS</span>
+          </div>
+          <p className="login-visual-etiqueta">UN ESPACIO PARA ELLOS</p>
+          <h1>Cada mascota<br />tiene su historia.</h1>
+          <p className="login-visual-descripcion">
+            Nos alegra acompañarte en el cuidado de tus mejores amigos.
+          </p>
+          <img
+            className="login-mascotas-ilustracion"
+            src="/mascotas-login.svg"
+            alt="Un perrito y un gatito juntos, acompañados de huellitas y accesorios para mascotas"
+          />
+          <p className="login-visual-pie">Cuidado con cariño, todos los días.</p>
+        </section>
 
-      <section className="tarjeta">
-        <h2>{esRegistro ? 'Crear una cuenta' : 'Iniciar sesión'}</h2>
+        <section className="login-card" aria-labelledby="titulo-acceso">
+          <p className="login-bienvenida">BIENVENIDA DE NUEVO</p>
+          <h2 id="titulo-acceso">¡Qué bueno verte!</h2>
+          <p className="login-descripcion">Ingresa tus datos para continuar.</p>
 
-        <nav className="acciones" aria-label="Tipo de acceso">
-          <button
-            className="boton"
-            type="button"
-            onClick={() => cambiarModo('login')}
-          >
-            Iniciar sesión
-          </button>
-          <button
-            className="boton boton-secundario"
-            type="button"
-            onClick={() => cambiarModo('registro')}
-          >
-            Registrarse
-          </button>
-        </nav>
+          <form className="login-formulario" onSubmit={enviarFormulario}>
+            <label htmlFor="correo">Correo electrónico</label>
+            <input
+              id="correo"
+              name="correo"
+              type="email"
+              placeholder="Ingresa tu correo"
+              value={formulario.correo}
+              onChange={actualizarCampo}
+              autoComplete="username"
+              required
+            />
 
-        <form className="formulario" onSubmit={enviarFormulario}>
-          {esRegistro && (
-            <>
-              <label htmlFor="nombre">Nombre</label>
-              <input
-                id="nombre"
-                name="nombre"
-                value={formulario.nombre}
-                onChange={actualizarCampo}
-                maxLength="80"
-                required
-              />
-            </>
+            <label htmlFor="contrasena">Contraseña</label>
+            <input
+              id="contrasena"
+              name="contrasena"
+              type="password"
+              placeholder="Ingresa tu contraseña"
+              value={formulario.contrasena}
+              onChange={actualizarCampo}
+              autoComplete="current-password"
+              required
+            />
+
+            <Link className="login-recuperar" to="/recuperar">
+              ¿Olvidaste tu contraseña?
+            </Link>
+
+            <button className="login-boton" type="submit" disabled={cargando}>
+              {cargando ? 'Ingresando...' : 'Iniciar sesión'}
+            </button>
+          </form>
+
+          <p className="login-enlace-cuenta">
+            ¿Primera vez aquí? <Link to="/crear-cuenta">Crear cuenta de demostración</Link>
+          </p>
+
+          {error && (
+            <p className="login-error" role="alert">
+              {error}
+            </p>
           )}
 
-          <label htmlFor="correo">Correo electrónico</label>
-          <input
-            id="correo"
-            name="correo"
-            type="email"
-            value={formulario.correo}
-            onChange={actualizarCampo}
-            required
-          />
-
-          <label htmlFor="contrasena">Contraseña</label>
-          <input
-            id="contrasena"
-            name="contrasena"
-            type="password"
-            value={formulario.contrasena}
-            onChange={actualizarCampo}
-            minLength={esRegistro ? 8 : undefined}
-            required
-          />
-
-          <button className="boton" type="submit">
-            {esRegistro ? 'Crear cuenta' : 'Ingresar'}
-          </button>
-        </form>
-
-        {mensaje && <p className="mensaje" role="status">{mensaje}</p>}
-        {error && <p className="mensaje" role="alert">{error}</p>}
-
-        <Link to="/">Volver al inicio</Link>
-      </section>
+          <p className="login-pie">Un espacio creado con amor para tus mascotas ♥</p>
+        </section>
+      </div>
     </main>
   )
 }

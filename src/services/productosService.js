@@ -1,23 +1,23 @@
-import axios from 'axios'
+import { api } from './authService'
 
 const API_URL = 'http://localhost:8080/api/productos'
 
 export async function obtenerProductos() {
-  const respuesta = await axios.get(API_URL)
+  const respuesta = await api.get(API_URL)
   return respuesta.data
 }
 
 export async function registrarProducto(producto) {
-  const respuesta = await axios.post(API_URL, producto)
+  const respuesta = await api.post(API_URL, producto)
   return respuesta.data
 }
 
 export async function actualizarProducto(id, producto) {
-  const respuesta = await axios.put(`${API_URL}/${id}`, producto)
+  const respuesta = await api.put(`${API_URL}/${id}`, producto)
   return respuesta.data
 }
 
 export async function eliminarProducto(id) {
-  const respuesta = await axios.delete(`${API_URL}/${id}`)
+  const respuesta = await api.delete(`${API_URL}/${id}`)
   return respuesta.data
 }

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="430" viewBox="0 0 620 430" fill="none">
+  <ellipse cx="308" cy="350" rx="238" ry="42" fill="#D9C3AD" opacity=".32"/>
+  <circle cx="310" cy="220" r="166" fill="#E7CFB6"/>
+  <circle cx="310" cy="220" r="145" fill="#F4E9DC"/>
+  <!-- perrito -->
+  <path d="M171 171c-48-74-98-36-78 33 10 34 37 53 76 47m197-80c48-74 98-36 78 33-10 34-37 53-76 47" fill="#A56E4D"/>
+  <ellipse cx="270" cy="232" rx="101" ry="108" fill="#FFF9F1"/>
+  <ellipse cx="236" cy="218" rx="9" ry="13" fill="#44342D"/><ellipse cx="304" cy="218" rx="9" ry="13" fill="#44342D"/>
+  <circle cx="213" cy="247" r="12" fill="#E7A99A" opacity=".72"/><circle cx="327" cy="247" r="12" fill="#E7A99A" opacity=".72"/>
+  <ellipse cx="270" cy="254" rx="17" ry="12" fill="#49372E"/><path d="M270 265c-13 17-27 15-36 5m36-5c13 17 27 15 36 5" stroke="#49372E" stroke-width="5" stroke-linecap="round"/>
+  <!-- gatito junto al perrito -->
+  <path d="m372 168 10-64 52 42m44 20 47-47 11 69" fill="#C98E67" stroke="#9D694B" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="437" cy="220" r="83" fill="#F8D9A8"/>
+  <path d="m382 151 8-35 30 26m58 4 28-28 7 38" fill="#E99C94"/>
+  <ellipse cx="411" cy="214" rx="7" ry="11" fill="#44342D"/><ellipse cx="461" cy="214" rx="7" ry="11" fill="#44342D"/>
+  <path d="m436 233-9 8 9 8 9-8-9-8Z" fill="#A85F58"/><path d="M436 249c-10 12-21 12-28 5m28-5c10 12 21 12 28 5" stroke="#754E40" stroke-width="4" stroke-linecap="round"/>
+  <path d="m398 239-37-8m38 18-39 4m116-14 37-8m-38 18 39 4" stroke="#9A715B" stroke-width="3" stroke-linecap="round"/>
+  <!-- collar del gatito -->
+  <path d="M381 276q55 33 111-2" stroke="#9E694C" stroke-width="10" stroke-linecap="round"/><circle cx="438" cy="286" r="8" fill="#D8A349"/>
+  <!-- huesito -->
+  <path d="m142 321-19-17a14 14 0 0 0-20 20l17 18-17 18a14 14 0 1 0 20 20l19-17 56-56-17-18a14 14 0 1 0-20 20l-19 12Z" fill="#FFFDF9" stroke="#C9A98B" stroke-width="4" stroke-linejoin="round"/>
+  <!-- plato -->
+  <path d="M485 330h83c-4 27-20 40-42 40s-37-13-41-40Z" fill="#A9BDA7"/><ellipse cx="526" cy="329" rx="43" ry="10" fill="#6F8A70"/><path d="M508 320q-12-14-1-20m21 18q-4-17 11-22m8 25q12-12 20-4" stroke="#8C633E" stroke-width="6" stroke-linecap="round"/>
+  <!-- huellitas -->
+  <g fill="#B68562" opacity=".58"><ellipse cx="110" cy="113" rx="9" ry="13" transform="rotate(-28 110 113)"/><ellipse cx="131" cy="102" rx="8" ry="12" transform="rotate(-9 131 102)"/><ellipse cx="152" cy="108" rx="8" ry="12" transform="rotate(14 152 108)"/><ellipse cx="168" cy="124" rx="7" ry="11" transform="rotate(30 168 124)"/><path d="M128 128q16-11 28 4 7 13-6 23-14 10-27-1-10-13 5-26Z"/></g>
+  <g fill="#B68562" opacity=".46"><ellipse cx="493" cy="90" rx="8" ry="12" transform="rotate(24 493 90)"/><ellipse cx="514" cy="99" rx="8" ry="12" transform="rotate(10 514 99)"/><ellipse cx="532" cy="114" rx="8" ry="12" transform="rotate(-10 532 114)"/><ellipse cx="540" cy="136" rx="7" ry="10" transform="rotate(-24 540 136)"/><path d="M500 121q17-7 26 9 4 14-11 21-15 8-26-6-7-14 11-24Z"/></g>
+</svg>

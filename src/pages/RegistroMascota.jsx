@@ -12,6 +12,7 @@ function RegistroMascota() {
     especie: '',
     raza: '',
     edad: '',
+    unidadEdad: 'años',
     propietario: '',
   })
 
@@ -123,7 +124,7 @@ function RegistroMascota() {
             required
           />
 
-          <label htmlFor="edad">Edad en años *</label>
+          <label htmlFor="edad">Edad *</label>
           <input
             id="edad"
             name="edad"
@@ -134,6 +135,18 @@ function RegistroMascota() {
             onChange={manejarCambio}
             required
           />
+
+          <label htmlFor="unidadEdad">Unidad de edad *</label>
+          <select
+            id="unidadEdad"
+            name="unidadEdad"
+            value={formulario.unidadEdad}
+            onChange={manejarCambio}
+            required
+          >
+            <option value="meses">Meses</option>
+            <option value="años">Años</option>
+          </select>
 
           <label htmlFor="propietario">Nombre del propietario *</label>
           <input
@@ -155,7 +168,7 @@ function RegistroMascota() {
           </p>
         )}
 
-        <Link to="/">Volver al inicio</Link>
+        <Link to="/inicio">Volver al inicio</Link>
       </section>
     </main>
   )
