@@ -1,7 +1,7 @@
 import { api } from './authService'
 
 // Dirección de la API REST de Mariana Pets.
-const API_URL = 'http://localhost:8080/api/mascotas'
+const API_URL = 'https://mariana-pets-springboot-production.up.railway.app/api/mascotas'
 
 // Consulta las mascotas registradas en la base de datos.
 export async function obtenerMascotas() {

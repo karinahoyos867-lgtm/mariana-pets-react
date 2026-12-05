@@ -1,6 +1,7 @@
+
 import { api } from './authService'
 
-const API_URL = 'http://localhost:8080/api/productos'
+const API_URL = 'https://mariana-pets-springboot-production.up.railway.app/api/productos'
 
 export async function obtenerProductos() {
   const respuesta = await api.get(API_URL)
